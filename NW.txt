@@ -1,0 +1,25 @@
+---P1---
+USE mydb;
+
+SELECT id, date, YEAR(date) AS year, MONTH(date) AS month, DAY(date) AS day
+FROM orders;
+
+---P2--- 
+SELECT id, date,
+	DATE_ADD(date, INTERVAL 1 DAY) AS plus_one_day
+FROM orders;
+
+---P3---
+SELECT id, date,
+	UNIX_TIMESTAMP(date) AS timestamp
+FROM orders;
+
+---P4---
+SELECT COUNT(*) AS rows_amount
+FROM orders
+WHERE date BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+---P5---
+SELECT id, date,
+    JSON_OBJECT('id', id, 'date', date) AS json_data
+FROM orders;
